@@ -48,9 +48,7 @@ function NavIcon({ icon }) {
 export default function Header() {
   const pathname = usePathname();
   return (
-    <header
-      className={`manga-header site-header ${pathname === "/" ? "home-header" : ""}`}
-    >
+    <header className="site-header">
       <Link href="/" className="site-brand" aria-label="CanisInfo home">
         <img src="/IMG/logo/canisinfo_face.png" alt="" />
         <span>CANISINFO</span>

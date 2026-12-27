@@ -10,13 +10,10 @@ const dogHeights = [
 
 const lanes = [
   { top: "5%", duration: 24, delay: -6, right: true, first: 1 },
-  { top: "17%", duration: 29, delay: -20, first: 2 },
-  { top: "30%", duration: 26, delay: -14, right: true, first: 4 },
-  { top: "43%", duration: 32, delay: -8, first: 7 },
-  { top: "55%", duration: 28, delay: -21, right: true, first: 8 },
-  { top: "67%", duration: 30, delay: -12, first: 11 },
-  { top: "79%", duration: 25, delay: -18, right: true, first: 18 },
-  { top: "90%", duration: 34, delay: -4, first: 25 },
+  { top: "23%", duration: 30, delay: -20, first: 2 },
+  { top: "48%", duration: 27, delay: -14, right: true, first: 4 },
+  { top: "73%", duration: 32, delay: -8, first: 7 },
+  { top: "88%", duration: 29, delay: -21, right: true, first: 8 },
 ];
 
 function Runner({ lane, onBark, index }) {
@@ -80,7 +77,7 @@ export default function HomeDogs() {
   const playBark = () => {
     if (!soundRef.current) {
       soundRef.current = new Audio("/sounds/dog-bark.wav");
-      soundRef.current.volume = 0.45;
+      soundRef.current.volume = 0.30;
     }
     soundRef.current.currentTime = 0;
     soundRef.current.play().catch(() => {});
