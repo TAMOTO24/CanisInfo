@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node src/index.js"
+    "start": "tsx src/index.js",
+    "dev": "tsx src/index.js"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "tsx": "^4.23.13",
     "typescript": "^6.0.3"
   }
 }

@@ -21,7 +21,5 @@ export default function Breadcrumbs() {
     }),
   ];
 
-  return (
-    <Breadcrumb items={items} separator=">" />
-  );
+  return <Breadcrumb items={items} separator=">" />;
 }

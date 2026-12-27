@@ -1,36 +1,70 @@
-export default function BreedNav(props) {
-  const { listType, setListType } = props;
-
-  const btn = "p-6 cursor-pointer transition-all duration-300";
-  const chosen = "bg-[#f1e6d7]";
-  const getImgClass = (type) => `${listType === type ? chosen : ""} ${btn}`;
-  const tableClick = (type) => {
-    if (type != listType) setListType(type);
-  };
-
+export default function BreedNav({ search, setSearch, listType, setListType }) {
   return (
-    <div className="flex items-center w-full">
-      <p className="text-5xl whitespace-nowrap ">All Dog Breeds</p>
-      <div className="flex mt-2 justify-center flex-1">
+    <div className="breed-toolbar">
+      <label className="breed-search">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" />
+        </svg>
         <input
-          className="border-4 border-[#f1e6d7] bg-white rounded-l-[20px] p-4 w-[40%] focus:outline-none"
-          placeholder="Search dog breeds..."
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search breeds, origins, traits…"
+          aria-label="Search breeds, origins, traits"
         />
-        <button className="bg-[#f1e6d7]  px-5 rounded-r-[20px]">Search</button>
-      </div>
-      <div className="flex bg-[#fff9f4] rounded-2xl overflow-hidden">
-        <img
-          src="IMG/row.png"
-          onClick={() => tableClick("row")}
-          width="80"
-          className={getImgClass("row")}
-        />
-        <img
-          src="IMG/grid.png"
-          onClick={() => tableClick("grid")}
-          width="80"
-          className={getImgClass("grid")}
-        />
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            aria-label="Clear search"
+          >
+            ×
+          </button>
+        )}
+      </label>
+      <div className="view-switch" aria-label="Collection view">
+        <button
+          type="button"
+          aria-label="Grid view"
+          aria-pressed={listType === "grid"}
+          onClick={() => setListType("grid")}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          aria-label="List view"
+          aria-pressed={listType === "row"}
+          onClick={() => setListType("row")}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1" />
+          </svg>
+        </button>
       </div>
     </div>
   );

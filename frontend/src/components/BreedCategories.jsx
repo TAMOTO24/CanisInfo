@@ -1,32 +1,25 @@
-export default function BreedCategories(props) {
-  const { dogCategory, setDogCategory } = props;
-
-  const categories = [
-    "all breeds",
-    "Small",
-    "Medium",
-    "Large",
-    "Working",
-    "Herding",
-    "Non-Sporting",
-    "Terrier",
-    "Toy",
-  ];
-
+export default function BreedCategories({
+  categories,
+  dogCategory,
+  setDogCategory,
+}) {
   return (
-    <div className="rounded-2xl flex flex-col gap-5 w-[20%] bg-[#fff9f4] text-left p-[1%]">
-      <p className="text-3xl text-left font-extrabold">Categories</p>
-      {categories.map((item) => (
-        <input
-          key={item}
-          className={`text-2xl flex-1 text-left text-black-100 rounded-2xl p-3 ${
-            dogCategory === item ? " bg-[#f2e6d7]" : ""
-          }`}
-          type="button"
-          value={item}
-          onClick={(e) => setDogCategory(e.target.value)}
-        />
-      ))}
-    </div>
+    <aside className="breed-categories">
+      <h2>
+        <span aria-hidden="true">🐾</span> Categories
+      </h2>
+      <div className="category-options">
+        {categories.map((item) => (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={dogCategory === item}
+            onClick={() => setDogCategory(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    </aside>
   );
 }

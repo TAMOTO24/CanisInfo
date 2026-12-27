@@ -1,55 +1,61 @@
-import { Empty } from "antd";
+"use client";
+import { useState } from "react";
 
-export default function DogList(props) {
-  const { breeds, dogCategory, listType } = props;
+export function BreedImage({ src, name }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <img
+      src={!src || failed ? "/IMG/Image_not_available.png" : src}
+      alt={name || "Dog breed"}
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
-  const gridType = "grid grid-cols-4 grid-rows-[32vh]";
-  const rowType = "flex flex-col";
-
-  const filteredDogs = breeds.filter((item) => {
-    if (!dogCategory || dogCategory === "all breeds") return true;
-    return item.category === dogCategory;
-  });
-
-  if (filteredDogs.length === 0) {
+export default function DogList({ breeds, listType, onSelect }) {
+  if (!breeds.length)
     return (
-      <div className="w-full flex items-center justify-center">
-        <Empty
-          image="/IMG/noData.png"
-          styles={{ image: { height: 300 }, description: { fontSize: 20 } }}
-        />
+      <div className="breed-message">
+        <span aria-hidden="true">🐾</span>
+        <p>No breeds found. Try another search or category.</p>
       </div>
     );
-  }
 
   return (
     <div
-      className={`${listType === "grid" ? gridType : rowType} group-hover gap-2 w-full items-start h-200`}
+      className={`breed-cards ${listType === "row" ? "breed-cards-row" : ""}`}
     >
-      {filteredDogs.map((dog) => (
-        <div
-          key={dog._id}
-          className={`
-        border-4 border-[#f2e9df] rounded-2xl bg-[#fff9f4]
-        transition-all duration-300 overflow-hidden w-full
-        ${listType === "grid" ? "flex flex-col" : "flex flex-row items-center"}
-      `}
+      {breeds.map((dog, index) => (
+        <button
+          type="button"
+          className="breed-card"
+          key={dog._id || `${dog.name}-${index}`}
+          onClick={() => onSelect(dog)}
+          aria-label={`View details for ${dog.name}`}
         >
-          <img
-            src={dog.image_url}
-            onError={(e) => {
-              e.target.src = "/IMG/Image_not_available.png";
-            }}
-            alt={dog.name}
-            className={
-              listType === "grid"
-                ? "w-full h-80 object-cover"
-                : "w-60 h-40 object-cover shrink-0"
-            }
-          />
-
-          <div className="text-2xl p-5">{dog.name}</div>
-        </div>
+          <div className="breed-photo">
+            <BreedImage src={dog.image_url} name={dog.name} />
+          </div>
+          <div className="breed-card-body">
+            {dog.category && <span className="breed-tag">{dog.category}</span>}
+            <h3>{dog.name}</h3>
+            <div className="breed-facts">
+              {dog.origin && (
+                <span>
+                  <b>Origin</b> {dog.origin}
+                </span>
+              )}
+              {dog.life_span && (
+                <span>
+                  <b>Life span</b> {dog.life_span}
+                </span>
+              )}
+            </div>
+            <span className="breed-card-link">
+              View breed <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </button>
       ))}
     </div>
   );

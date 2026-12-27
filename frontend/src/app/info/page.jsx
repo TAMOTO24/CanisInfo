@@ -1,9 +1,12 @@
-import React from 'react';
+import Link from "next/link";
 
 export default function Info() {
   return (
-    <div>
-      <p>Theres go info page</p>
-    </div>
+    <section className="info-page">
+      <span className="breeds-eyebrow">🐾 ABOUT CANISINFO</span>
+      <h1>Welcome to CanisInfo</h1>
+      <p>Explore our collection of dog breeds and learn about their origins, personalities, and life spans.</p>
+      <Link href="/breeds">Explore breeds →</Link>
+    </section>
   );
 }

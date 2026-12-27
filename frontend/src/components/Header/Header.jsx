@@ -1,32 +1,71 @@
+"use client";
+
 import Link from "next/link";
-import { StarOutlined, SearchOutlined } from "@ant-design/icons";
+import { usePathname } from "next/navigation";
+
+const pages = [
+  { to: "/", label: "Home", icon: "home" },
+  { to: "/info", label: "About us", icon: "info" },
+  { to: "/breeds", label: "Breeds", icon: "breeds" },
+];
+
+function NavIcon({ icon }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {icon === "home" && (
+        <>
+          <path d="m3 11 9-8 9 8" />
+          <path d="M5.5 10v10h13V10M9.5 20v-7h5v7" />
+        </>
+      )}
+      {icon === "info" && (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </>
+      )}
+      {icon === "breeds" && (
+        <>
+          <path d="M7 13c2-3 3-4 5-4s3 1 5 4c3 4 0 7-3 6-1.5-.5-2.5-.5-4 0-3 1-6-2-3-6Z" />
+          <ellipse cx="5" cy="8" rx="2" ry="2.8" transform="rotate(-25 5 8)" />
+          <ellipse cx="10" cy="5" rx="2" ry="2.8" />
+          <ellipse cx="15" cy="5" rx="2" ry="2.8" />
+          <ellipse cx="20" cy="9" rx="2" ry="2.8" transform="rotate(25 20 9)" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 export default function Header() {
-  const pages = [
-    { to: "/", label: "home" },
-    { to: "/about", label: "about us" },
-    { to: "/breeds", label: "breeds" },
-  ];
-
+  const pathname = usePathname();
   return (
-    <header className="fixed top-0 left-0 w-full z-[1000] manga-header flex items-center px-[10vw] py-3 gap-6 justify-between">
-      <div className="flex items-center gap-3">
-        <img
-          src="/IMG/logo/canisinfo_face.png"
-          alt="Canis Info Logo"
-          className="h-10 w-10 object-cover mono-image"
-        />
-        <span className="font-extrabold text-4xl">CANISINFO</span>
-      </div>
-
-      <nav className="flex font-semibold gap-6">
+    <header
+      className={`manga-header site-header ${pathname === "/" ? "home-header" : ""}`}
+    >
+      <Link href="/" className="site-brand" aria-label="CanisInfo home">
+        <img src="/IMG/logo/canisinfo_face.png" alt="" />
+        <span>CANISINFO</span>
+      </Link>
+      <nav className="site-nav" aria-label="Main navigation">
         {pages.map((page) => (
           <Link
-            key={page.label}
+            key={page.to}
             href={page.to}
-            className="nav-link transition-colors"
+            className="nav-link"
+            aria-label={page.label}
+            aria-current={pathname === page.to ? "page" : undefined}
           >
-            {page.label}
+            <NavIcon icon={page.icon} />
+            <span>{page.label}</span>
           </Link>
         ))}
       </nav>
