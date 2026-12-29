@@ -6,6 +6,7 @@ import GuidePageShell, { LibraryNotice } from "@/components/GuidePageShell";
 import useBreedLibrary from "@/components/useBreedLibrary";
 import { questions, rankBreeds } from "@/components/breedMatch";
 import { BreedImage } from "@/components/DogList";
+import FractalBreedPhoto from "@/components/FractalBreedPhoto";
 import BreedDetails from "@/components/BreedDetails";
 import { ChromaticButton } from "@/components/reactdrops/chromatic-button";
 
@@ -59,7 +60,10 @@ export default function MatchPage() {
               <div className="match-results">
                 {matches.map(({ breed, score }, index) => (
                   <article className="match-result" key={library.keyFor(breed)}>
-                    <div className="match-result-photo"><BreedImage src={breed.image_url} name={breed.name} /></div>
+                    <div className="match-result-photo">
+                      {index === 0 ? <FractalBreedPhoto breed={breed} /> :
+                        <BreedImage src={breed.image_url} name={breed.name} />}
+                    </div>
                     <span className="guide-kicker">{score == null ? "SUGGESTION" : index === 0 ? "★ TOP MATCH" : `MATCH ${index + 1}`}</span>
                     <h3>{breed.name}</h3>
                     <p>{score == null ? "Explore this breed" : `${score}% preference match`}</p>

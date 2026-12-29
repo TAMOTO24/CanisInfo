@@ -10,6 +10,7 @@ import CartoonBackdrop from "@/components/CartoonBackdrop";
 import { breedKey, favoritesStorageKey } from "@/components/breedPreferences";
 import axios from "axios";
 import Link from "next/link";
+import GlassHeading from "@/components/GlassHeading";
 
 export default function Breeds() {
   const [breeds, setBreeds] = useState([]);
@@ -24,11 +25,13 @@ export default function Breeds() {
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [sort, setSort] = useState("collection");
   const surpriseRequested = useRef(false);
+  const requestedBreed = useRef(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setSearch(params.get("search") || "");
     surpriseRequested.current = params.get("surprise") === "1";
+    requestedBreed.current = params.get("breed");
     try {
       const saved = JSON.parse(window.localStorage.getItem(favoritesStorageKey) || "[]");
       if (Array.isArray(saved)) setFavorites(saved.filter((key) => typeof key === "string"));
@@ -56,7 +59,15 @@ export default function Breeds() {
         const collection = Array.isArray(data) ? data : [];
         setBreeds(collection);
         setStatus("ready");
-        if (surpriseRequested.current && collection.length) {
+        if (requestedBreed.current) {
+          const name = requestedBreed.current.trim().toLowerCase();
+          const match = collection.find((breed) => breed.name?.trim().toLowerCase() === name);
+          if (match) setSelected(match);
+          requestedBreed.current = null;
+          const url = new URL(window.location.href);
+          url.searchParams.delete("breed");
+          window.history.replaceState(window.history.state, "", url);
+        } else if (surpriseRequested.current && collection.length) {
           surpriseRequested.current = false;
           setSelected(collection[Math.floor(Math.random() * collection.length)]);
           const url = new URL(window.location.href);
@@ -101,7 +112,7 @@ export default function Breeds() {
           </div>
           <div className="hero-copy">
             <span className="breeds-eyebrow"><span aria-hidden="true">✦</span> CANISINFO FIELD GUIDE</span>
-            <h1>All Dog Breeds</h1>
+            <GlassHeading>All Dog Breeds</GlassHeading>
             <p>Meet the breeds, discover their personalities, and find your new favorite.</p>
           </div>
           <div className="hero-stamp" aria-hidden="true">🐾</div>

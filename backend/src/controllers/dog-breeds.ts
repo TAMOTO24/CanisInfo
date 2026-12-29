@@ -1,6 +1,14 @@
 import * as breedService from "../services/breedsService.js";
 import type { Request, Response, NextFunction } from "express";
 
+export const getSiteOverview = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    res.json(await breedService.getSiteOverview());
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const getBreeds = async (req: Request, res: Response, next: NextFunction) => {
   const breeds = await breedService.getBreeds();
 
