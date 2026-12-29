@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useVisualQuality } from "./useVisualQuality";
 
 // Approximate standing heights in the illustrations, in centimetres.
 const dogHeights = [
@@ -51,6 +52,7 @@ function Runner({ lane, onBark, index }) {
         <img
           className="home-dog-image"
           draggable="false"
+          decoding="async" fetchPriority="low"
           alt=""
           src={`/IMG/running-dogs/dog-${String(dog).padStart(2, "0")}.webp`}
         />
@@ -73,6 +75,7 @@ function Runner({ lane, onBark, index }) {
 }
 
 export default function HomeDogs() {
+  const lite = useVisualQuality();
   const soundRef = useRef(null);
   const playBark = () => {
     if (!soundRef.current) {
@@ -85,7 +88,7 @@ export default function HomeDogs() {
 
   return (
     <div className="home-dogs" aria-label="Running dogs">
-      {lanes.map((lane, index) => (
+      {lanes.slice(0, lite ? 2 : lanes.length).map((lane, index) => (
         <Runner key={index} lane={lane} index={index} onBark={playBark} />
       ))}
     </div>

@@ -3,10 +3,12 @@
 import HomeDogs from "@/components/HomeDogs";
 import Link from "next/link";
 import CartoonBackdrop from "@/components/CartoonBackdrop";
-import { ChromaticButton } from "@/components/reactdrops/chromatic-button";
-import { EnamelBadge } from "../components/enamel-badge";
+import ChromaticButton from "@/components/AdaptiveChromaticButton";
+import EnamelBadge from "@/components/AdaptiveEnamelBadge";
+import { useVisualQuality } from "@/components/useVisualQuality";
 
 export default function Home() {
+  const lite = useVisualQuality();
   return (
     <div className="home-page">
       <CartoonBackdrop className="home-backdrop" />
@@ -85,7 +87,7 @@ export default function Home() {
             🐾
           </span>
           <EnamelBadge
-            logo="/IMG/feeb756c-a9ac-4e09-98f4-f3fe60af24cf.png"
+            logo="/IMG/golden-dog-pin.webp"
             alt="Golden dog enamel pin"
             className="home-enamel-badge"
             style={{ width: "140%", maxWidth: "none", aspectRatio: "4 / 5" }}
@@ -100,7 +102,7 @@ export default function Home() {
             tilt={-3.5}
             yaw={9.43}
           />
-          <span className="pin-hint" aria-hidden="true">↔ Drag to spin</span>
+          <span className="pin-hint" aria-hidden="true">{lite ? "Tap pin to enable 3D" : "↔ Drag to spin"}</span>
         </div>
       </section>
     </div>

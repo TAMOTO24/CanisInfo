@@ -1,18 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { RadialEcho } from "./reactdrops/radial-echo";
+import RadialEcho from "./AdaptiveRadialEcho";
 
 export default function CartoonBackdrop({ className = "" }) {
-  const [paused, setPaused] = useState(true);
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setPaused(preference.matches);
-    sync();
-    preference.addEventListener("change", sync);
-    return () => preference.removeEventListener("change", sync);
-  }, []);
-
   return (
     <div className={`cartoon-backdrop ${className}`} aria-hidden="true">
       <RadialEcho
@@ -34,7 +24,7 @@ export default function CartoonBackdrop({ className = "" }) {
         maxDpr={1}
         maxPixels={350000}
         maxFps={20}
-        paused={paused}
+        paused={false}
       />
     </div>
   );

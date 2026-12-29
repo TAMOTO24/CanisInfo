@@ -3,8 +3,10 @@ import { useState } from "react";
 import { breedKey } from "./breedPreferences";
 import { breedIllustration } from "./breedArtwork";
 import { getBreedPhoto } from "./breedPhotos";
+import Link from "next/link";
+import { breedSlug } from "@/lib/site";
 
-export function BreedImage({ src, name }) {
+export function BreedImage({ src, name, priority = false }) {
   const [failed, setFailed] = useState(false);
   const photo = getBreedPhoto(name)?.src || src;
   const fallback = !photo || failed;
@@ -14,6 +16,8 @@ export function BreedImage({ src, name }) {
       src={fallback ? fallbackSrc : photo}
       className={fallback ? "breed-image-illustration" : undefined}
       alt={fallback ? `Illustration for ${name || "dog breed"}` : name || "Dog breed"}
+      loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined}
+      decoding="async" width="640" height="480"
       onError={() => setFailed(true)}
     />
   );
@@ -34,14 +38,18 @@ export default function DogList({ breeds, listType, onSelect, favorites, onToggl
     >
       {breeds.map((dog, index) => (
         <div className="breed-card-wrap" key={breedKey(dog) || index}>
-          <button
-            type="button"
+          <Link
+            href={`/breeds/${breedSlug(dog.name)}`} prefetch={false}
             className="breed-card"
-            onClick={() => onSelect(dog)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onSelect(dog);
+            }}
             aria-label={`View details for ${dog.name}`}
           >
             <div className="breed-photo">
-              <BreedImage src={dog.image_url} name={dog.name} />
+              <BreedImage src={dog.image_url} name={dog.name} priority={index === 0} />
             </div>
             <div className="breed-card-body">
               {dog.category && <span className="breed-tag">{dog.category}</span>}
@@ -54,7 +62,7 @@ export default function DogList({ breeds, listType, onSelect, favorites, onToggl
                 View breed <span aria-hidden="true">→</span>
               </span>
             </div>
-          </button>
+          </Link>
           <button type="button" className="favorite-button"
             aria-label={`${favorites.includes(breedKey(dog)) ? "Remove" : "Add"} ${dog.name} ${favorites.includes(breedKey(dog)) ? "from" : "to"} favorites`}
             aria-pressed={favorites.includes(breedKey(dog))}

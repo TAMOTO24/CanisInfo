@@ -2,16 +2,22 @@
 import { useEffect, useRef, useState } from "react";
 import { BreedImage } from "./DogList";
 import BreedArticleBuddy from "./BreedArticleBuddy";
-import BreedPinViewer from "./BreedPinViewer";
+import dynamic from "next/dynamic";
 import { getBreedPhoto } from "./breedPhotos";
+import Link from "next/link";
+import { breedSlug } from "@/lib/site";
 
-export default function BreedDetails({ breed, onClose }) {
+const BreedPinViewer = dynamic(() => import("./BreedPinViewer"), {
+  ssr: false, loading: () => <div className="pin-viewer"><p role="status">Preparing enamel pin…</p></div>,
+});
+
+export default function BreedDetails({ breed, onClose, initialPinView = false }) {
   const dialogRef = useRef(null);
   const headerRef = useRef(null);
   const factsRef = useRef(null);
   const aboutRef = useRef(null);
   const [activeSection, setActiveSection] = useState("overview");
-  const [pinView, setPinView] = useState(false);
+  const [pinView, setPinView] = useState(initialPinView);
   const pinTriggerRef = useRef(null);
   const photoCredit = getBreedPhoto(breed.name);
 
@@ -149,6 +155,7 @@ export default function BreedDetails({ breed, onClose }) {
               <p>{breed.description}</p>
             </section>
           )}
+          <Link className="profile-permalink" href={`/breeds/${breedSlug(breed.name)}`}>Open full breed page →</Link>
         </div>
       </div>
       <BreedArticleBuddy key={breed.name} name={breed.name} />

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import credits from "@/components/breedPhotoCredits.json";
+import { pageSeo } from "@/lib/site";
 
-export const metadata = { title: "Photo credits | CanisInfo" };
+export const metadata = pageSeo("Photo credits",
+  "Photograph authors, sources and licenses for the CanisInfo dog breed guide.", "/photo-credits");
 
 export default function PhotoCredits() {
   return (

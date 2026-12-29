@@ -59,7 +59,7 @@ export default function Header() {
   const pathname = usePathname();
   return (
     <header className="site-header">
-      <Link href="/" className="site-brand" aria-label="CanisInfo home">
+      <Link href="/" prefetch={false} className="site-brand" aria-label="CanisInfo home">
         <img src="/IMG/logo/canisinfo_face.png" alt="" />
         <span>CANISINFO</span>
       </Link>
@@ -68,9 +68,10 @@ export default function Header() {
           <Link
             key={page.to}
             href={page.to}
+            prefetch={false}
             className="nav-link"
             aria-label={page.label}
-            aria-current={pathname === page.to ? "page" : undefined}
+            aria-current={pathname === page.to || (page.to === "/breeds" && pathname.startsWith("/breeds/")) ? "page" : undefined}
           >
             <NavIcon icon={page.icon} />
             <span>{page.label}</span>

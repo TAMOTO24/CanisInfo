@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { breedKey, favoritesStorageKey } from "./breedPreferences";
+import { publicApiUrl } from "@/lib/site";
 
 export default function useBreedLibrary() {
   const [breeds, setBreeds] = useState([]);
@@ -32,7 +33,7 @@ export default function useBreedLibrary() {
   useEffect(() => {
     const controller = new AbortController();
     setStatus("loading");
-    fetch("http://localhost:5002/breeds", { signal: controller.signal })
+    fetch(`${publicApiUrl()}/breeds`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Could not load breeds");
         return response.json();

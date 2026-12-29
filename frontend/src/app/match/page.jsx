@@ -8,7 +8,7 @@ import { questions, rankBreeds } from "@/components/breedMatch";
 import { BreedImage } from "@/components/DogList";
 import FractalBreedPhoto from "@/components/FractalBreedPhoto";
 import BreedDetails from "@/components/BreedDetails";
-import { ChromaticButton } from "@/components/reactdrops/chromatic-button";
+import ChromaticButton from "@/components/AdaptiveChromaticButton";
 
 export default function MatchPage() {
   const library = useBreedLibrary();

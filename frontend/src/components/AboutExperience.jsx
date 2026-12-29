@@ -1,19 +1,23 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Breadcrumbs from "./Breadcrumbs";
 import { getBreedPhoto } from "./breedPhotos";
-import { RadialEcho } from "./reactdrops/radial-echo";
-import { ChromaticButton } from "./reactdrops/chromatic-button";
-import { EnamelBadge } from "./enamel-badge";
-import { RefractedText } from "./reactdrops-extras/refracted-text";
-import { FractalGlass } from "./reactdrops-extras/fractal-glass";
-import { FanGallery } from "./reactdrops-extras/fan-gallery";
-import { DepthField } from "./reactdrops-extras/depth-field";
+import RadialEcho from "./AdaptiveRadialEcho";
+import ChromaticButton from "./AdaptiveChromaticButton";
+import EnamelBadge from "./AdaptiveEnamelBadge";
+import { useVisualQuality } from "./useVisualQuality";
+import { publicApiUrl } from "@/lib/site";
+
+const RefractedText = lazy(() => import("./reactdrops-extras/refracted-text").then((m) => ({ default: m.RefractedText })));
+const FractalGlass = lazy(() => import("./reactdrops-extras/fractal-glass").then((m) => ({ default: m.FractalGlass })));
+const FanGallery = lazy(() => import("./reactdrops-extras/fan-gallery").then((m) => ({ default: m.FanGallery })));
+const DepthField = lazy(() => import("./reactdrops-extras/depth-field").then((m) => ({ default: m.DepthField })));
 
 function NearViewport({ children, fallback, className = "", once = false }) {
+  const lite = useVisualQuality();
   const ref = useRef(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -27,11 +31,14 @@ function NearViewport({ children, fallback, className = "", once = false }) {
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [once]);
-  return <div ref={ref} className={className}>{near ? children : fallback}</div>;
+  return <div ref={ref} className={className}>
+    {!lite && near ? <Suspense fallback={fallback}>{children}</Suspense> : fallback}
+  </div>;
 }
 
 export default function AboutExperience() {
   const router = useRouter();
+  const lite = useVisualQuality();
   const [overview, setOverview] = useState(null);
   const [status, setStatus] = useState("loading");
   const [attempt, setAttempt] = useState(0);
@@ -46,7 +53,7 @@ export default function AboutExperience() {
   useEffect(() => {
     const controller = new AbortController();
     setStatus("loading");
-    const api = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5002";
+    const api = publicApiUrl();
     fetch(`${api}/site-overview`, { signal: controller.signal })
       .then(async (response) => {
         // Older backend instances still expose the MongoDB-backed breed list.
@@ -93,18 +100,21 @@ export default function AboutExperience() {
             <span className="about-eyebrow">🐾 ABOUT US</span>
             <h1>About CanisInfo</h1>
             <div className="about-glass-title">
+              {lite ? <span className="about-static-title">CANISINFO</span> :
+              <Suspense fallback={<span className="about-static-title">CANISINFO</span>}>
               <RefractedText text="CANISINFO" theme="dark" fontSize="clamp(30px, 5.6vw, 78px)"
                 topColor="#fff0bd" bottomColor="#b57436" beamColor="#ffe7b2"
                 spectrumWarmColor="#e7a354" spectrumMiddleColor="#f8d690"
                 spectrumCoolColor="#b88b61" colorIntensity={0.6}
                 reveal={!reducedMotion} animateBeam={!reducedMotion} paused={reducedMotion} />
+              </Suspense>}
             </div>
             <p>A friendly field guide for curious dog lovers. Explore breeds, discover their traits, and find the companions that catch your eye.</p>
             <ChromaticButton color="#a95b2e" colorMode="fixed" speed={0.45} borderRadius={28}
               entrance="none" onClick={() => router.push("/breeds")}>Explore breeds →</ChromaticButton>
           </div>
           <div className="about-hero-badge">
-            <EnamelBadge logo="/IMG/feeb756c-a9ac-4e09-98f4-f3fe60af24cf.png"
+            <EnamelBadge logo="/IMG/golden-dog-pin.webp"
               alt="Golden CanisInfo dog pin" style={{ width: "100%", maxWidth: "none" }}
               variant="original" finish="gold" rim={2.8} padding={0.5} seams={false}
               gloss={0.9} depth={6} shadow tilt={-3.5} yaw={9.43} interactive={!reducedMotion} />

@@ -1,10 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dela+Gothic+One&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dela+Gothic+One&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dela+Gothic+One&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
-
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("/fonts/zilla-slab-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("/fonts/zilla-slab-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/bebas-neue.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("/fonts/roboto-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -609,6 +632,7 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .pin-hint { display: none; }
   .breed-card {
     transition: none;
   }
@@ -2018,6 +2042,112 @@ body {
   .about-stat div span { font-size: 12px; }
   .about-story { grid-template-columns: 1fr; gap: 14px; }
   .about-glass-frame { height: 180px; }
+}
+
+.glass-heading .refracted-text { max-width: 100%; }
+.collection-view-controls, .collection-view-switch { display: flex; align-items: center; gap: 8px; }
+.collection-view-controls { flex-wrap: wrap; justify-content: flex-end; }
+.collection-view-switch {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #d9bd98;
+  border-radius: 12px;
+  background: #f4e4cc;
+}
+.collection-view-switch button {
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #704526;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.collection-view-switch button[aria-pressed="true"] { background: #303d46; color: #fff8ed; }
+.collection-fan { min-width: 0; }
+.fractal-breed-photo {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.collection-fan p { margin: 0 0 8px; color: #69533e; font-size: 14px; text-align: center; }
+
+/* Readable fallbacks and lightweight breed pages */
+.lite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: #a95b2e;
+  color: #fff8ed;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lite-button:disabled { opacity: .55; cursor: not-allowed; }
+.lite-button svg { width: 19px; height: 19px; }
+.breed-card { text-decoration: none; color: inherit; }
+.profile-page { flex: 1; min-height: 0; overflow-y: auto; background: #fdf6ed; color: #303d46; }
+.profile-article { max-width: 1050px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); }
+.profile-breadcrumb { font-size: 14px; color: #69533e; margin-bottom: 24px; }
+.profile-breadcrumb a, .profile-related a, .profile-permalink, .profile-figure a { text-decoration: underline; text-underline-offset: 3px; }
+.profile-breadcrumb span { margin: 0 5px; }
+.profile-layout { display: grid; grid-template-columns: 1fr minmax(220px, 42%); gap: 24px; align-items: start; }
+.profile-layout h1 { font-size: clamp(34px, 5vw, 60px); font-weight: 800; line-height: 1.1; margin: 8px 0 14px; }
+.profile-description { font-size: 19px; line-height: 1.55; color: #69533e; }
+.profile-facts { margin: 18px 0; }
+.profile-facts dt { color: #69533e; }
+.profile-figure { margin: 0; }
+.profile-figure img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 18px; }
+.profile-figure figcaption { font-size: 12px; margin-top: 6px; color: #69533e; }
+.profile-pin-action { padding: 9px 15px; border-radius: 12px; border: 1px solid #c69c65; background: #f6e6ce; color: #704526; font-weight: 700; cursor: pointer; }
+.profile-permalink { display: inline-block; margin-top: 14px; color: #87502c; }
+.profile-related { margin-top: 30px; border-top: 1px solid #dfc6a4; padding-top: 18px; }
+.profile-related h2 { font-size: 26px; font-weight: 800; }
+.profile-related div { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+@media (max-width: 650px) { .profile-layout { grid-template-columns: 1fr; } }
+
+.adaptive-echo-fallback { width: 100%; height: 100%; }
+.glass-heading-fallback { color: #79502e; }
+.about-static-title {
+  display: inline-block;
+  font-size: clamp(30px, 5.6vw, 78px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.045em;
+  color: #f1bd75;
+}
+.collection-lite-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+.collection-lite-gallery a { display: block; color: #704526; font-weight: 700; text-align: center; }
+.collection-lite-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 4px; }
+html[data-visual-quality="lite"] .home-dog-track {
+  animation: none;
+  left: var(--rest-left);
+}
+html[data-visual-quality="lite"] .home-dog-image,
+html[data-visual-quality="lite"] .home-intro,
+html[data-visual-quality="lite"] .home-art,
+html[data-visual-quality="lite"] .home-art-spark,
+html[data-visual-quality="lite"] .home-enamel-badge { animation: none; }
+html[data-visual-quality="lite"] .home-dog-track:nth-child(n+3) { display: none; }
+@supports (content-visibility: auto) {
+  .breed-cards:not(.breed-cards-row) .breed-card-wrap {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 340px;
+  }
+}
+@media (max-width: 520px) {
+  .guide-panel-heading { flex-wrap: wrap; }
+  .collection-fan .fan-gallery-stage { height: 245px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-intro, .home-art, .home-art-spark { animation: none; }
