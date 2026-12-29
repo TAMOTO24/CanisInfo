@@ -7,6 +7,8 @@ const pages = [
   { to: "/", label: "Home", icon: "home" },
   { to: "/info", label: "About us", icon: "info" },
   { to: "/breeds", label: "Breeds", icon: "breeds" },
+  { to: "/match", label: "Match", icon: "match" },
+  { to: "/collection", label: "Collection", icon: "collection" },
 ];
 
 function NavIcon({ icon }) {
@@ -40,6 +42,14 @@ function NavIcon({ icon }) {
           <ellipse cx="15" cy="5" rx="2" ry="2.8" />
           <ellipse cx="20" cy="9" rx="2" ry="2.8" transform="rotate(25 20 9)" />
         </>
+      )}
+      {icon === "match" && (
+        <>
+          <path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z" />
+        </>
+      )}
+      {icon === "collection" && (
+        <path d="M12 20S3 14.5 3 8.5C3 4 8.5 2.5 12 7c3.5-4.5 9-3 9 1.5C21 14.5 12 20 12 20Z" />
       )}
     </svg>
   );

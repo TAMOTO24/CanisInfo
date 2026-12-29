@@ -1,11 +1,15 @@
 "use client";
 
 import HomeDogs from "@/components/HomeDogs";
+import Link from "next/link";
+import CartoonBackdrop from "@/components/CartoonBackdrop";
+import { ChromaticButton } from "@/components/reactdrops/chromatic-button";
 import { EnamelBadge } from "../components/enamel-badge";
 
 export default function Home() {
   return (
     <div className="home-page">
+      <CartoonBackdrop className="home-backdrop" />
       <HomeDogs />
       <section className="home-content" aria-labelledby="home-title">
         <div className="home-intro">
@@ -25,7 +29,18 @@ export default function Home() {
               placeholder="Search dog breeds…"
               aria-label="Search dog breeds"
             />
-            <button type="submit" aria-label="Search breeds">
+            <ChromaticButton
+              type="submit"
+              aria-label="Search breeds"
+              color="#a95b2e"
+              colorMode="fixed"
+              speed={0.45}
+              intensity={1.15}
+              grain={0.06}
+              borderRadius={28}
+              hoverEffect="brighten"
+              entrance="none"
+            >
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -37,8 +52,21 @@ export default function Home() {
                 <path d="m16 16 5 5" />
               </svg>
               <span>Search</span>
-            </button>
+            </ChromaticButton>
           </form>
+          <div className="home-discover">
+            <Link href="/breeds?surprise=1" className="surprise-link">
+              <span aria-hidden="true">✦</span> Surprise me
+            </Link>
+            <div className="quick-breeds" aria-label="Popular breed searches">
+              <span>Try</span>
+              {["Husky", "Beagle", "Golden Retriever"].map((name) => (
+                <Link key={name} href={`/breeds?search=${encodeURIComponent(name)}`}>
+                  {name}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="home-art">
           <span
@@ -72,6 +100,7 @@ export default function Home() {
             tilt={-3.5}
             yaw={9.43}
           />
+          <span className="pin-hint" aria-hidden="true">↔ Drag to spin</span>
         </div>
       </section>
     </div>

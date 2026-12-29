@@ -1,24 +1,53 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BreedImage } from "./DogList";
 import BreedArticleBuddy from "./BreedArticleBuddy";
+import BreedPinViewer from "./BreedPinViewer";
+import { getBreedPhoto } from "./breedPhotos";
 
 export default function BreedDetails({ breed, onClose }) {
   const dialogRef = useRef(null);
   const headerRef = useRef(null);
   const factsRef = useRef(null);
   const aboutRef = useRef(null);
+  const [activeSection, setActiveSection] = useState("overview");
+  const [pinView, setPinView] = useState(false);
+  const pinTriggerRef = useRef(null);
+  const photoCredit = getBreedPhoto(breed.name);
+
+  const returnToProfile = () => {
+    setPinView(false);
+    requestAnimationFrame(() => pinTriggerRef.current?.focus());
+  };
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog.open) dialog.showModal();
   }, []);
 
-  const goToSection = (section) => {
+  const updateSection = (event) => {
+    const scroller = event.currentTarget;
+    if (scroller.scrollTop < 8) {
+      setActiveSection("overview");
+      return;
+    }
+    const headerBottom = headerRef.current.getBoundingClientRect().bottom + 24;
+    const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+    setActiveSection(aboutRef.current && (aboutRef.current.getBoundingClientRect().top <= headerBottom || atBottom)
+      ? "about" : "facts");
+  };
+
+  const goToSection = (section, key) => {
     const dialog = dialogRef.current;
+    const scroller = dialog.querySelector(".breed-dialog-inner");
+    setActiveSection(key);
+    if (!section) {
+      scroller.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const offset =
       section.getBoundingClientRect().top -
       dialog.querySelector(".breed-dialog-inner").getBoundingClientRect().top;
-    dialog.querySelector(".breed-dialog-inner").scrollBy({
+    scroller.scrollBy({
       top: offset - headerRef.current.offsetHeight - 12,
       behavior: "instant",
     });
@@ -27,14 +56,23 @@ export default function BreedDetails({ breed, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      className="breed-dialog"
+      className={`breed-dialog ${pinView ? "pin-view-dialog" : ""}`}
       onClose={onClose}
+      onCancel={(event) => {
+        if (pinView) {
+          event.preventDefault();
+          returnToProfile();
+        }
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
       aria-labelledby="breed-detail-title"
     >
-      <div className="breed-dialog-inner">
+      {pinView ? (
+        <BreedPinViewer breed={breed} onBack={returnToProfile} onClose={onClose} />
+      ) : <>
+      <div className="breed-dialog-inner" onScroll={updateSection}>
         <header className="detail-header" ref={headerRef}>
           <div>
             <span className="breeds-eyebrow">🐾 BREED PROFILE</span>
@@ -49,13 +87,19 @@ export default function BreedDetails({ breed, onClose }) {
             ×
           </button>
           <nav className="detail-nav" aria-label="Profile sections">
-            <button type="button" onClick={() => goToSection(factsRef.current)}>
+            <button type="button" aria-current={activeSection === "overview" ? "true" : undefined}
+              onClick={() => goToSection(null, "overview")}>
+              Overview
+            </button>
+            <button type="button" aria-current={activeSection === "facts" ? "true" : undefined}
+              onClick={() => goToSection(factsRef.current, "facts")}>
               Breed facts
             </button>
             {breed.description && (
               <button
                 type="button"
-                onClick={() => goToSection(aboutRef.current)}
+                aria-current={activeSection === "about" ? "true" : undefined}
+                onClick={() => goToSection(aboutRef.current, "about")}
               >
                 About this breed
               </button>
@@ -63,12 +107,23 @@ export default function BreedDetails({ breed, onClose }) {
           </nav>
         </header>
         <div className="detail-photo">
+          <button ref={pinTriggerRef} type="button" className="view-pin-button" onClick={() => setPinView(true)}>
+            <span aria-hidden="true">✦</span> View 2D pin
+          </button>
           <BreedImage
             key={breed.image_url}
             src={breed.image_url}
             name={breed.name}
           />
         </div>
+        {photoCredit && (
+          <p className="detail-photo-credit">
+            Photo by {photoCredit.author} · <a href={photoCredit.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+            {" · "}{photoCredit.licenseUrl
+              ? <a href={photoCredit.licenseUrl.replace(/^http:/, "https:")} target="_blank" rel="noopener noreferrer">{photoCredit.license}</a>
+              : photoCredit.license} · Resized
+          </p>
+        )}
         <div className="detail-content">
           <section ref={factsRef}>
             <h3>Breed facts</h3>
@@ -97,6 +152,7 @@ export default function BreedDetails({ breed, onClose }) {
         </div>
       </div>
       <BreedArticleBuddy key={breed.name} name={breed.name} />
+      </>}
     </dialog>
   );
 }
