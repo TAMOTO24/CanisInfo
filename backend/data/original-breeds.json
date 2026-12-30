@@ -1,0 +1,80 @@
+[{
+  "_id": "6a2f1a86025c5b8c93490d4c",
+  "name": "German Shepherd",
+  "description": "Intelligent and versatile working dog.",
+  "origin": "Germany",
+  "temperament": "Confident, Brave, Smart",
+  "life_span": "9-13 years",
+  "category": "Herding",
+  "image_url": "https://images.dog.ceo/breeds/germanshepherd/n02106662_1000.jpg"
+},
+{
+  "_id": "6a2f1a86025c5b8c93490d4d",
+  "name": "Golden Retriever",
+  "description": "Friendly and devoted family dog.",
+  "origin": "Scotland",
+  "temperament": "Friendly, Reliable, Kind",
+  "life_span": "10-12 years",
+  "category": "Large",
+  "image_url": "https://images.dog.ceo/breeds/retriever-golden/n02099601_3000.jpg"
+},
+{
+  "_id": "6a2f1a86025c5b8c93490d4e",
+  "name": "Husky",
+  "description": "Energetic sled dog with strong endurance.",
+  "origin": "Siberia",
+  "temperament": "Energetic, Friendly, Alert",
+  "life_span": "12-15 years",
+  "category": "Working",
+  "image_url": "https://images.dog.ceo/breeds/husky/n02110185_1469.jpg"
+},
+{
+  "_id": "6a2f1a86025c5b8c93490d4f",
+  "name": "Bulldog",
+  "description": "Calm and courageous companion dog.",
+  "origin": "England",
+  "temperament": "Docile, Willful, Friendly",
+  "life_span": "8-10 years",
+  "category": "Non-Sporting",
+  "image_url": "https://images.dog.ceo/breeds/bulldog-english/n02096585_10452.jpg"
+},
+{
+  "_id": "6a2f1a86025c5b8c93490d50",
+  "name": "Beagle",
+  "description": "Small scent hound with great energy.",
+  "origin": "United Kingdom",
+  "temperament": "Curious, Friendly, Merry",
+  "life_span": "12-15 years",
+  "category": "Small",
+  "image_url": "https://images.dog.ceo/breeds/beagle/n02088364_11136.jpg"
+},
+{
+  "_id": "6a2f1a86025c5b8c93490d51",
+  "name": "Jack Russell Terrier",
+  "description": "Lively and intelligent terrier breed.",
+  "origin": "England",
+  "temperament": "Energetic, Fearless, Smart",
+  "life_span": "13-16 years",
+  "category": "Terrier",
+  "image_url": "https://images.dog.ceo/breeds/terrier-russell/jack1.jpg"
+},
+{
+  "_id": "6a2f1a86025c5b8c93490d52",
+  "name": "Pomeranian",
+  "description": "Fluffy toy breed with a big personality.",
+  "origin": "Germany",
+  "temperament": "Playful, Extroverted, Lively",
+  "life_span": "12-16 years",
+  "category": "Toy",
+  "image_url": "https://images.dog.ceo/breeds/pomeranian/n02112018_1006.jpg"
+},
+{
+  "_id": "6a2f1a86025c5b8c93490d53",
+  "name": "Border Collie",
+  "description": "Highly intelligent and energetic sheepdog.",
+  "origin": "Scotland",
+  "temperament": "Smart, Agile, Responsive",
+  "life_span": "12-15 years",
+  "category": "Medium",
+  "image_url": "https://images.dog.ceo/breeds/collie-border/n02106166_355.jpg"
+}]

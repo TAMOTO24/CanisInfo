@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { getBreedPhoto } from "./breedPhotos";
 import Link from "next/link";
 import { breedSlug } from "@/lib/site";
+import { breedFacts } from "@/lib/breedFacts";
 
 const BreedPinViewer = dynamic(() => import("./BreedPinViewer"), {
   ssr: false, loading: () => <div className="pin-viewer"><p role="status">Preparing enamel pin…</p></div>,
@@ -19,7 +20,7 @@ export default function BreedDetails({ breed, onClose, initialPinView = false })
   const [activeSection, setActiveSection] = useState("overview");
   const [pinView, setPinView] = useState(initialPinView);
   const pinTriggerRef = useRef(null);
-  const photoCredit = getBreedPhoto(breed.name);
+  const photoCredit = getBreedPhoto(breed);
 
   const returnToProfile = () => {
     setPinView(false);
@@ -122,25 +123,19 @@ export default function BreedDetails({ breed, onClose, initialPinView = false })
             name={breed.name}
           />
         </div>
-        {photoCredit && (
+        {photoCredit?.author && (
           <p className="detail-photo-credit">
-            Photo by {photoCredit.author} · <a href={photoCredit.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+            Photo by {photoCredit.author} · {photoCredit.source && <a href={photoCredit.source} target="_blank" rel="noopener noreferrer">Source</a>}
             {" · "}{photoCredit.licenseUrl
               ? <a href={photoCredit.licenseUrl.replace(/^http:/, "https:")} target="_blank" rel="noopener noreferrer">{photoCredit.license}</a>
-              : photoCredit.license} · Resized
+              : photoCredit.license}
           </p>
         )}
         <div className="detail-content">
           <section ref={factsRef}>
             <h3>Breed facts</h3>
             <dl className="detail-facts">
-              {[
-                ["Category", breed.category],
-                ["Origin", breed.origin],
-                ["Life span", breed.life_span],
-                ["Temperament", breed.temperament],
-              ]
-                .filter(([, value]) => value)
+              {breedFacts(breed)
                 .map(([label, value]) => (
                   <div key={label}>
                     <dt>{label}</dt>
@@ -158,7 +153,7 @@ export default function BreedDetails({ breed, onClose, initialPinView = false })
           <Link className="profile-permalink" href={`/breeds/${breedSlug(breed.name)}`}>Open full breed page →</Link>
         </div>
       </div>
-      <BreedArticleBuddy key={breed.name} name={breed.name} />
+      <BreedArticleBuddy key={breed.name} name={breed.name} articleUrl={breed.article_url} />
       </>}
     </dialog>
   );

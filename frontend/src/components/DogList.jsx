@@ -1,24 +1,22 @@
 "use client";
 import { useState } from "react";
 import { breedKey } from "./breedPreferences";
-import { breedIllustration } from "./breedArtwork";
-import { getBreedPhoto } from "./breedPhotos";
 import Link from "next/link";
 import { breedSlug } from "@/lib/site";
+import DogPlaceholder from "./DogPlaceholder";
 
 export function BreedImage({ src, name, priority = false }) {
-  const [failed, setFailed] = useState(false);
-  const photo = getBreedPhoto(name)?.src || src;
-  const fallback = !photo || failed;
-  const fallbackSrc = breedIllustration(name) || "/IMG/4.png";
+  const [failedSource, setFailedSource] = useState(null);
+  const photo = src;
+  const fallback = !photo || failedSource === photo;
+  if (fallback) return <DogPlaceholder />;
   return (
     <img
-      src={fallback ? fallbackSrc : photo}
-      className={fallback ? "breed-image-illustration" : undefined}
-      alt={fallback ? `Illustration for ${name || "dog breed"}` : name || "Dog breed"}
+      src={photo}
+      alt={name || "Dog breed"}
       loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined}
       decoding="async" width="640" height="480"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSource(photo)}
     />
   );
 }

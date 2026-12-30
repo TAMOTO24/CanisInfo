@@ -27,7 +27,10 @@ export default function AdaptiveEnamelBadge(props) {
           if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActivated(true); }
         },
       } : {})}>
-      <img src={logo} alt={alt} decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+      <img src={logo} alt={alt} decoding="async"
+        onLoad={() => { if (lite && !(activated && allowMotion)) props.onReady?.(); }}
+        onError={() => props.onLogoError?.()}
+        style={{ width: "100%", height: "100%", objectFit: "contain" }} />
     </span>
   );
   return lite && !(activated && allowMotion) ? fallback :

@@ -1,14 +1,16 @@
-// General breed tendencies for a light-hearted introduction. Individual dogs vary.
-const traits = {
-  "german shepherd": [3, 3, 2, 2],
-  "golden retriever": [3, 3, 3, 3],
-  "husky": [3, 3, 3, 3],
-  "bulldog": [1, 2, 2, 3],
-  "beagle": [2, 2, 1, 3],
-  "jack russell terrier": [3, 1, 1, 2],
-  "pomeranian": [2, 1, 3, 2],
-  "border collie": [3, 2, 2, 2],
-};
+// Convert the catalog's 1–5 trait scales to the quiz's 1–3 scale.
+function scale(value) {
+  return Number.isFinite(value) && value >= 1 && value <= 5
+    ? (value + 1) / 2 : null;
+}
+
+function profileFor(breed) {
+  const weights = [breed.weight_kg?.male, breed.weight_kg?.female]
+    .filter(Boolean).flatMap((range) => [range.min, range.max]).filter(Number.isFinite);
+  const weight = weights.length ? weights.reduce((sum, value) => sum + value, 0) / weights.length : null;
+  return [scale(breed.traits?.energy), weight == null ? null : weight < 10 ? 1 : weight < 25 ? 2 : 3,
+    scale(breed.traits?.grooming), scale(breed.traits?.good_with_strangers)];
+}
 
 export const questions = [
   {
@@ -35,12 +37,12 @@ export const questions = [
 
 export function rankBreeds(breeds, answers) {
   const preferences = questions.map((question, index) => question.options[answers[index]]?.[1]);
-  const total = preferences.filter((value) => value != null).length;
   return breeds.flatMap((breed) => {
-    const profile = traits[(breed.name || "").trim().toLowerCase()];
-    if (!profile) return [];
-    const distance = preferences.reduce((sum, value, index) =>
-      value == null ? sum : sum + Math.abs(value - profile[index]), 0);
-    return [{ breed, score: total ? Math.round(100 * (1 - distance / (total * 2))) : null }];
+    const profile = profileFor(breed);
+    if (profile.every((value) => value == null)) return [];
+    const compared = preferences.flatMap((value, index) =>
+      value == null ? [] : [profile[index] == null ? 1 : Math.abs(value - profile[index]) / 2]);
+    const distance = compared.reduce((sum, value) => sum + value, 0);
+    return [{ breed, score: compared.length ? Math.round(100 * (1 - distance / compared.length)) : null }];
   }).sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.breed.name.localeCompare(b.breed.name));
 }

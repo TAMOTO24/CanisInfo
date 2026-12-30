@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function BreedArticleBuddy({ name }) {
-  const [article, setArticle] = useState(null);
+export default function BreedArticleBuddy({ name, articleUrl }) {
   const [open, setOpen] = useState(false);
   const [letters, setLetters] = useState(0);
   const message = "Know some more information about dog u choose!!";
@@ -25,38 +24,7 @@ export default function BreedArticleBuddy({ name }) {
     }, 35);
     return () => window.clearInterval(timer);
   }, [open]);
-  const fallback = `https://en.wikipedia.org/wiki/${encodeURIComponent((name || "").trim().replace(/\s+/g, "_"))}`;
-
-  useEffect(() => {
-    if (!name) return;
-    const controller = new AbortController();
-    const params = new URLSearchParams({
-      action: "query",
-      list: "search",
-      srsearch: `${name} dog breed`,
-      srlimit: "5",
-      format: "json",
-      origin: "*",
-    });
-    fetch(`https://en.wikipedia.org/w/api.php?${params}`, {
-      signal: controller.signal,
-    })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        const results = data?.query?.search || [];
-        const match = results.find(
-          (result) => !result.title.toLowerCase().includes("disambiguation"),
-        );
-        if (match)
-          setArticle(
-            `https://en.wikipedia.org/wiki/${encodeURIComponent(match.title.replace(/\s+/g, "_"))}`,
-          );
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, [name]);
-
-  if (!name) return null;
+  if (!name || !articleUrl) return null;
 
   return (
     <aside
@@ -128,7 +96,7 @@ export default function BreedArticleBuddy({ name }) {
         <div className="buddy-popover">
           <a
             className="buddy-bubble"
-            href={article || fallback}
+            href={articleUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Read about ${name} on Wikipedia (opens in a new tab)`}

@@ -2324,3 +2324,54 @@ html[data-visual-quality="lite"] .home-dog-track:nth-child(n+3) { display: none;
   .pin-viewer { gap: 5px; padding-top: 48px; }
   .pin-stage { width: 32dvh; }
 }
+/* Keep missing catalog photos clearly identifiable without substituting another breed. */
+.breed-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  color: #765238;
+  background: radial-gradient(ellipse at 30% 20%, #fff0d5, #ead1ac);
+  border-radius: inherit;
+}
+.breed-image-placeholder span { font-size: 2rem; }
+.breed-image-placeholder small { font-size: .75rem; }
+.home-dog-image {
+  width: auto;
+  height: var(--dog-height);
+  object-fit: contain;
+}
+.breed-load-more { display: flex; justify-content: center; margin: 1.5rem 0; }
+.breed-image-placeholder img {
+  display: block;
+  width: min(32%, 84px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+.pin-display { position: relative; display: grid; place-items: center; }
+.pin-display > span { opacity: 0; transition: opacity .25s ease; }
+.pin-display[data-ready="true"] > span { opacity: 1; }
+.pin-display-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #b47b40;
+}
+.pin-display-loader .pin-loader-ring { width: 56px; height: 56px; }
+.pin-display-loader .pin-loader-ring::before { border-color: #e4b67755; border-top-color: #ba7938; }
+.pin-display-loader small { font-size: 12px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .pin-display > span { transition: none; }
+}

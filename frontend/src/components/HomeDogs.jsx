@@ -3,12 +3,6 @@
 import { useRef, useState } from "react";
 import { useVisualQuality } from "./useVisualQuality";
 
-// Approximate standing heights in the illustrations, in centimetres.
-const dogHeights = [
-  61, 58, 65, 58, 57, 33, 51, 30, 52, 40, 24, 23, 40, 30, 38, 61, 68, 36, 56,
-  51, 63, 68, 62, 72, 45, 28, 43, 30, 52, 31,
-];
-
 const lanes = [
   { top: "5%", duration: 24, delay: -6, right: true, first: 1 },
   { top: "23%", duration: 30, delay: -20, first: 2 },
@@ -17,10 +11,11 @@ const lanes = [
   { top: "88%", duration: 29, delay: -21, right: true, first: 8 },
 ];
 
-function Runner({ lane, onBark, index }) {
-  const [dog, setDog] = useState(lane.first);
+function Runner({ lane, onBark, index, dog }) {
   const [burst, setBurst] = useState(0);
   const [showBurst, setShowBurst] = useState(false);
+  const heights = [dog.height_cm?.male?.max, dog.height_cm?.female?.max].filter(Number.isFinite);
+  const height = heights.length ? Math.max(...heights) : 40;
 
   const bark = () => {
     onBark();
@@ -33,28 +28,24 @@ function Runner({ lane, onBark, index }) {
       className={`home-dog-track ${lane.right ? "home-dog-right" : ""}`}
       style={{
         "--lane-top": lane.top,
-        "--dog-height": `${dogHeights[dog - 1] * 1.55}px`,
+        "--dog-height": `${Math.max(36, Math.min(105, height * 1.5))}px`,
         "--travel-time": `${lane.duration}s`,
         "--travel-delay": `${lane.delay}s`,
         "--rest-left": `${8 + ((index * 13) % 78)}%`,
-      }}
-      onAnimationIteration={(event) => {
-        if (event.target !== event.currentTarget) return;
-        setDog((value) => ((value - 1 + 7) % 30) + 1);
       }}
     >
       <button
         type="button"
         className="home-dog-button"
         onClick={bark}
-        aria-label="Pet the running dog"
+        aria-label={`Pet the running ${dog.name}`}
       >
         <img
           className="home-dog-image"
           draggable="false"
           decoding="async" fetchPriority="low"
           alt=""
-          src={`/IMG/running-dogs/dog-${String(dog).padStart(2, "0")}.webp`}
+          src={dog.pin_image_url}
         />
         {showBurst && (
           <svg
@@ -74,7 +65,7 @@ function Runner({ lane, onBark, index }) {
   );
 }
 
-export default function HomeDogs() {
+export default function HomeDogs({ breeds = [] }) {
   const lite = useVisualQuality();
   const soundRef = useRef(null);
   const playBark = () => {
@@ -89,7 +80,8 @@ export default function HomeDogs() {
   return (
     <div className="home-dogs" aria-label="Running dogs">
       {lanes.slice(0, lite ? 2 : lanes.length).map((lane, index) => (
-        <Runner key={index} lane={lane} index={index} onBark={playBark} />
+        breeds[index]?.pin_image_url && <Runner key={breeds[index]._id || index} lane={lane} index={index}
+          dog={breeds[index]} onBark={playBark} />
       ))}
     </div>
   );

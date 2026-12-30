@@ -73,7 +73,7 @@ npm ci
 DBSTRING=mongodb://127.0.0.1:27017/canisinfo
 ```
 
-Use your own MongoDB URI if the database is hosted elsewhere. The API reads breed records from MongoDB, so make sure your database has the required data before browsing the catalog.
+Use your own MongoDB URI if the database is hosted elsewhere. The API reads breed records from MongoDB. Run `npm run import:breeds` from `backend/` to populate the catalog. See the [catalog guide](backend/data/README.md) for import and export details.
 
 ```sh
 npm run dev

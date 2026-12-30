@@ -1,24 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { breedIllustration } from "./breedArtwork";
-import { getBreedPhoto } from "./breedPhotos";
 import { EnamelBadge } from "./enamel-badge";
+import { placeholderPin } from "./placeholderPin";
 
 const initialView = { tilt: -3.5, yaw: 9.43, rotation: 0 };
 const badgeStyle = { width: "100%", maxWidth: "none", aspectRatio: "4 / 5" };
 
 export default function BreedPinViewer({ breed, onBack, onClose }) {
-  const illustration = breedIllustration(breed.name);
-  const [failedSource, setFailedSource] = useState(null);
   const [view, setView] = useState(initialView);
   const [resetKey, setResetKey] = useState(0);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
-  const photoSource = getBreedPhoto(breed.name)?.src || breed.image_url;
-  const art = illustration && illustration !== failedSource ? illustration : null;
-  const photo = !art && photoSource && photoSource !== failedSource;
-  const source = art || (photo ? photoSource : "/IMG/4.png");
+  const [failedSource, setFailedSource] = useState(null);
+  const preferredSource = breed.pin_image_url || placeholderPin;
+  const source = failedSource === preferredSource ? placeholderPin : preferredSource;
 
   const onKeyDown = (event) => {
     if (!ready) return;
@@ -35,12 +31,12 @@ export default function BreedPinViewer({ breed, onBack, onClose }) {
   };
   const handleLogoError = () => {
     setReady(false);
-    if (source === "/IMG/4.png") setLoadError(true);
-    else setFailedSource(source);
+    if (source === placeholderPin) setLoadError(true);
+    else setFailedSource(preferredSource);
   };
   const retry = () => {
-    setFailedSource(null);
     setLoadError(false);
+    setFailedSource(null);
     resetView();
   };
 
@@ -52,11 +48,11 @@ export default function BreedPinViewer({ breed, onBack, onClose }) {
         <span>🐾 CANISINFO PIN COLLECTION</span>
         <h2 id="breed-detail-title">{breed.name}</h2>
       </div>
-      <div className="pin-stage" data-ready={ready} aria-busy={!ready && !loadError}
+      <div className="pin-stage" data-ready={ready} aria-busy={Boolean(source && !ready && !loadError)}
         tabIndex={ready ? 0 : -1} role="group"
         aria-label="Rotate the pin. Drag or use arrow keys."
         onKeyDown={onKeyDown}>
-        {!ready && !loadError && (
+        {source && !ready && !loadError && (
           <div className="pin-loader" role="status">
             <div className="pin-loader-ring" aria-hidden="true">
               <svg viewBox="0 0 48 48" fill="currentColor">
@@ -74,18 +70,19 @@ export default function BreedPinViewer({ breed, onBack, onClose }) {
           <span>Couldn’t load the pin.</span>
           <button type="button" onClick={retry}>Try again</button>
         </div>}
-        <EnamelBadge key={resetKey} logo={source} alt={`Gold enamel pin of ${breed.name}`}
+        {source && <EnamelBadge key={resetKey} logo={source} alt={`Gold enamel pin of ${breed.name}`}
           className="breed-enamel-badge" style={badgeStyle}
           variant="original" finish="gold" rim={2.8} padding={0.5}
           seams={false} gloss={0.9} depth={6} shadow
           tilt={view.tilt} yaw={view.yaw} rotation={view.rotation}
           onViewChange={setView} onReady={() => setReady(true)}
-          onLogoError={handleLogoError} />
+          onLogoError={handleLogoError} />}
+        {!source && <div className="pin-loader" role="status">No pin image available for this breed.</div>}
       </div>
       <div className="pin-view-controls">
         <p>Drag to rotate · Arrow keys to adjust</p>
         <button type="button" onClick={resetView}>↺ Reset view</button>
-        {!art && !photo && <small>Generic illustration · breed artwork unavailable</small>}
+        {source === placeholderPin && <small>Generic placeholder pin</small>}
       </div>
     </div>
   );

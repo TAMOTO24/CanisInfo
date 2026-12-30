@@ -4,15 +4,21 @@ import HomeDogs from "@/components/HomeDogs";
 import Link from "next/link";
 import CartoonBackdrop from "@/components/CartoonBackdrop";
 import ChromaticButton from "@/components/AdaptiveChromaticButton";
-import EnamelBadge from "@/components/AdaptiveEnamelBadge";
+import PinDisplay from "@/components/PinDisplay";
 import { useVisualQuality } from "@/components/useVisualQuality";
+import useBreedLibrary from "@/components/useBreedLibrary";
 
 export default function Home() {
   const lite = useVisualQuality();
+  const { breeds, status } = useBreedLibrary();
+  const featured = breeds.find((breed) => breed.name === "Golden Retriever" && breed.pin_image_url)
+    || breeds.find((breed) => breed.pin_image_url);
+  const quickBreeds = ["Husky", "Beagle", "Golden Retriever"]
+    .map((name) => breeds.find((breed) => breed.name === name)).filter(Boolean);
   return (
     <div className="home-page">
       <CartoonBackdrop className="home-backdrop" />
-      <HomeDogs />
+      <HomeDogs breeds={breeds.filter((breed) => breed.pin_image_url?.startsWith("data:"))} />
       <section className="home-content" aria-labelledby="home-title">
         <div className="home-intro">
           <span className="home-kicker">
@@ -62,9 +68,9 @@ export default function Home() {
             </Link>
             <div className="quick-breeds" aria-label="Popular breed searches">
               <span>Try</span>
-              {["Husky", "Beagle", "Golden Retriever"].map((name) => (
-                <Link key={name} href={`/breeds?search=${encodeURIComponent(name)}`}>
-                  {name}
+              {quickBreeds.map((breed) => (
+                <Link key={breed._id} href={`/breeds?search=${encodeURIComponent(breed.name)}`}>
+                  {breed.name}
                 </Link>
               ))}
             </div>
@@ -86,23 +92,12 @@ export default function Home() {
           <span className="home-art-paw" aria-hidden="true">
             🐾
           </span>
-          <EnamelBadge
-            logo="/IMG/golden-dog-pin.webp"
-            alt="Golden dog enamel pin"
+          <PinDisplay source={featured?.pin_image_url} loading={status === "loading"}
+            alt={`${featured?.name || "Dog"} enamel pin`}
             className="home-enamel-badge"
             style={{ width: "140%", maxWidth: "none", aspectRatio: "4 / 5" }}
-            variant="original"
-            finish="gold"
-            rim={2.8}
-            padding={0.5}
-            seams={false}
-            gloss={0.9}
-            depth={6}
-            shadow
-            tilt={-3.5}
-            yaw={9.43}
           />
-          <span className="pin-hint" aria-hidden="true">{lite ? "Tap pin to enable 3D" : "↔ Drag to spin"}</span>
+          {featured && <span className="pin-hint" aria-hidden="true">{lite ? "Tap pin to enable 3D" : "↔ Drag to spin"}</span>}
         </div>
       </section>
     </div>

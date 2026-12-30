@@ -5,6 +5,8 @@ import { getServerBreeds, getServerBreed } from "@/lib/breedData";
 import { breedSlug, siteUrl } from "@/lib/site";
 import { getBreedPhoto } from "@/components/breedPhotos";
 import BreedPinAction from "@/components/BreedPinAction";
+import { breedFacts } from "@/lib/breedFacts";
+import { BreedImage } from "@/components/DogList";
 
 export async function generateMetadata({ params }) {
   await connection();
@@ -12,7 +14,7 @@ export async function generateMetadata({ params }) {
   const breed = await getServerBreed(slug);
   if (!breed) return { title: "Breed not found", robots: { index: false } };
   const description = (breed.description || `Explore the origin, temperament and life span of the ${breed.name}.`).slice(0, 160);
-  const image = getBreedPhoto(breed.name)?.src || breed.image_url;
+  const image = breed.image_url;
   const url = `/breeds/${slug}`;
   return {
     title: breed.name, description, alternates: { canonical: url },
@@ -30,13 +32,13 @@ export default async function BreedPage({ params }) {
   if (!breeds) throw new Error("Breed collection is unavailable");
   const breed = await getServerBreed(slug);
   if (!breed) notFound();
-  const credit = getBreedPhoto(breed.name);
-  const image = credit?.src || breed.image_url || "/IMG/golden-dog-pin.webp";
+  const credit = getBreedPhoto(breed);
+  const image = breed.image_url;
   const structuredData = {
     "@context": "https://schema.org", "@type": "Article",
     headline: `${breed.name} dog breed`, description: breed.description,
     mainEntityOfPage: `${siteUrl()}/breeds/${slug}`,
-    image: new URL(image, siteUrl()).href,
+    ...(image ? { image: new URL(image, siteUrl()).href } : {}),
     publisher: { "@type": "Organization", name: "CanisInfo" },
   };
   return (
@@ -51,18 +53,15 @@ export default async function BreedPage({ params }) {
             <h1>{breed.name}</h1>
             <p className="profile-description">{breed.description}</p>
             <dl className="detail-facts profile-facts">
-              {[
-                ["Category", breed.category], ["Origin", breed.origin],
-                ["Life span", breed.life_span], ["Temperament", breed.temperament],
-              ].filter(([, value]) => value).map(([label, value]) => (
+              {breedFacts(breed).map(([label, value]) => (
                 <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
               ))}
             </dl>
             <BreedPinAction breed={breed} />
           </div>
           <figure className="profile-figure">
-            <img src={image} alt={breed.name} width="800" height="640" decoding="async" fetchPriority="high" />
-            {credit && <figcaption>Photo by {credit.author} · <a href={credit.source}>Wikimedia Commons</a> · {credit.licenseUrl
+            <BreedImage src={image} name={breed.name} priority />
+            {credit?.author && <figcaption>Photo by {credit.author} · {credit.source && <a href={credit.source}>Source</a>} · {credit.licenseUrl
               ? <a href={credit.licenseUrl.replace(/^http:/, "https:")}>{credit.license}</a> : credit.license} · Resized</figcaption>}
           </figure>
         </div>

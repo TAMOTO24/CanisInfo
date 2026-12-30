@@ -24,6 +24,7 @@ export default function Breeds({ initialBreeds }) {
   const [favoritesLoaded, setFavoritesLoaded] = useState(false);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [sort, setSort] = useState("collection");
+  const [page, setPage] = useState({ key: "", count: 24 });
   const surpriseRequested = useRef(false);
   const requestedBreed = useRef(null);
 
@@ -96,7 +97,7 @@ export default function Breeds({ initialBreeds }) {
     const matches = breeds.filter((breed) =>
       (category === "All breeds" || breed.category?.trim() === category) &&
       (!onlyFavorites || favorites.includes(breedKey(breed))) &&
-      (!query || [breed.name, breed.origin, breed.temperament].some(
+      (!query || [breed.name, breed.origin, breed.temperament, ...(breed.aliases || [])].some(
         (value) => value?.toLowerCase().includes(query)
       ))
     );
@@ -105,6 +106,8 @@ export default function Breeds({ initialBreeds }) {
     }
     return matches;
   }, [breeds, category, search, onlyFavorites, favorites, sort]);
+  const filterKey = JSON.stringify([category, search, onlyFavorites, sort, onlyFavorites ? favorites : []]);
+  const visibleCount = page.key === filterKey ? page.count : 24;
 
   return (
     <div className="breeds-page">
@@ -146,8 +149,16 @@ export default function Breeds({ initialBreeds }) {
                 <p>Couldn’t load the breed collection.</p>
                 <button onClick={() => setAttempt((value) => value + 1)}>Try again</button>
               </div> :
-              <DogList breeds={filtered} listType={listType} onSelect={setSelected}
-                favorites={favorites} onToggleFavorite={toggleFavorite} />}
+              <>
+                <DogList breeds={filtered.slice(0, visibleCount)} listType={listType} onSelect={setSelected}
+                  favorites={favorites} onToggleFavorite={toggleFavorite} />
+                {visibleCount < filtered.length && <div className="breed-load-more">
+                  <button type="button" className="guide-secondary"
+                    onClick={() => setPage({ key: filterKey, count: visibleCount + 24 })}>
+                    Show more breeds
+                  </button>
+                </div>}
+              </>}
             <Link className="photo-credits-link" href="/photo-credits">Photo credits</Link>
           </section>
         </div>

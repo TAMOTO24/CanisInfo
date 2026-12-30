@@ -4,10 +4,9 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Breadcrumbs from "./Breadcrumbs";
-import { getBreedPhoto } from "./breedPhotos";
 import RadialEcho from "./AdaptiveRadialEcho";
 import ChromaticButton from "./AdaptiveChromaticButton";
-import EnamelBadge from "./AdaptiveEnamelBadge";
+import PinDisplay from "./PinDisplay";
 import { useVisualQuality } from "./useVisualQuality";
 import { publicApiUrl } from "@/lib/site";
 
@@ -79,7 +78,7 @@ export default function AboutExperience() {
   }, [attempt]);
 
   const gallery = useMemo(() => (overview?.featuredBreeds || []).map((breed) => ({
-    src: getBreedPhoto(breed.name)?.src || breed.image_url,
+    src: breed.image_url,
     alt: breed.name,
     href: `/breeds?search=${encodeURIComponent(breed.name)}`,
   })).filter((item) => item.src), [overview]);
@@ -114,10 +113,9 @@ export default function AboutExperience() {
               entrance="none" onClick={() => router.push("/breeds")}>Explore breeds →</ChromaticButton>
           </div>
           <div className="about-hero-badge">
-            <EnamelBadge logo="/IMG/golden-dog-pin.webp"
-              alt="Golden CanisInfo dog pin" style={{ width: "100%", maxWidth: "none" }}
-              variant="original" finish="gold" rim={2.8} padding={0.5} seams={false}
-              gloss={0.9} depth={6} shadow tilt={-3.5} yaw={9.43} interactive={!reducedMotion} />
+            <PinDisplay source={overview?.featuredPin?.pin_image_url} loading={status === "loading"}
+              alt={`${overview?.featuredPin?.name || "Dog"} CanisInfo pin`}
+              style={{ width: "100%", maxWidth: "none", aspectRatio: "4 / 5" }} />
             <span>✦ CanisInfo pin</span>
           </div>
         </section>

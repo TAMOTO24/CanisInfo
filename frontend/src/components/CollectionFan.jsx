@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { getBreedPhoto } from "./breedPhotos";
 import { useVisualQuality } from "./useVisualQuality";
 import Link from "next/link";
 
@@ -13,7 +12,7 @@ const FanGallery = dynamic(
 export default function CollectionFan({ breeds }) {
   const lite = useVisualQuality();
   const items = breeds.slice(0, 8).map((breed) => ({
-    src: getBreedPhoto(breed.name)?.src || breed.image_url,
+    src: breed.image_url,
     alt: breed.name,
     href: `/breeds?breed=${encodeURIComponent(breed.name)}`,
   })).filter((item) => item.src);

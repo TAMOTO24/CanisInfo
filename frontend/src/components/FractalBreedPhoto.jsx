@@ -21,7 +21,7 @@ export default function FractalBreedPhoto({ breed }) {
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, []);
-  const photo = getBreedPhoto(breed.name);
+  const photo = getBreedPhoto(breed);
   if (!photo || lite) return <BreedImage src={breed.image_url} name={breed.name} />;
   return (
     <div className="fractal-breed-photo" style={{ backgroundImage: `url("${photo.src}")` }}>

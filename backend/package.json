@@ -4,7 +4,9 @@
   "main": "src/index.js",
   "scripts": {
     "start": "tsx src/index.js",
-    "dev": "tsx src/index.js"
+    "dev": "tsx src/index.js",
+    "import:breeds": "node --import tsx scripts/import-breeds.mjs",
+    "export:breeds": "node --import tsx scripts/export-breeds.mjs"
   },
   "keywords": [],
   "author": "",
